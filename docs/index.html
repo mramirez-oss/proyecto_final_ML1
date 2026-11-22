@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portal académico del proyecto de alerta anticipada de pérdidas regionales de maíz.">
+  <title>Alerta anticipada de pérdidas de maíz | ML1</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="hero" id="inicio">
+    <nav class="nav shell" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Inicio del proyecto">
+        <span class="brand-mark">ML</span>
+        <span>Proyecto semestral</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir menú</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#problema">Problema</a>
+        <a href="#datos">Datos</a>
+        <a href="#metodologia">Metodología</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#conclusiones">Conclusiones</a>
+      </div>
+    </nav>
+
+    <div class="hero-content shell">
+      <div class="hero-copy">
+        <p class="eyebrow">Machine Learning 1 · Trabajo Práctico 4</p>
+        <h1>Alerta anticipada de años malos de maíz</h1>
+        <p class="hero-lead">Predicción regional de pérdidas severas de rendimiento en Argentina, Brasil y Estados Unidos con información disponible hasta el día 90 después de la siembra.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#resultados">Ver resultados</a>
+          <a class="button button-secondary" href="https://github.com/mramirez-oss/proyecto_final_ML1" target="_blank" rel="noreferrer">Repositorio en GitHub</a>
+        </div>
+      </div>
+      <div class="hero-stat" aria-label="Resultado principal">
+        <span class="stat-label">AUC calibrado</span>
+        <strong>0,76</strong>
+        <span class="stat-range">IC 95 %: 0,62–0,89</span>
+        <span class="stat-note">Validación dejando un año fuera por vez</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="section identity" aria-labelledby="equipo">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Identificación académica</p>
+          <h2 id="equipo">Equipo y organización</h2>
+        </div>
+        <div class="identity-grid">
+          <article class="info-card">
+            <h3>Institución</h3>
+            <p>Facultad de Ingeniería, Universidad Nacional de Asunción (FIUNA)<br>Carrera de Ingeniería Electrónica</p>
+          </article>
+          <article class="info-card">
+            <h3>Materia</h3>
+            <p>Machine Learning 1 (23433)<br>Semestre 2026</p>
+          </article>
+          <article class="info-card team-card">
+            <h3>Integrantes</h3>
+            <ul>
+              <li><strong>Mathias Ramirez</strong><br><a href="https://github.com/mramirez-oss" target="_blank" rel="noreferrer">@mramirez-oss</a><br><span>Correo institucional: por confirmar</span></li>
+              <li><strong>Martin Olmedo</strong><br><a href="https://github.com/martinolmedo-fiuna" target="_blank" rel="noreferrer">@martinolmedo-fiuna</a><br><span>Correo institucional: por confirmar</span></li>
+              <li><strong>Saul Silva</strong><br><a href="https://github.com/saulsil" target="_blank" rel="noreferrer">@saulsil</a><br><span>Correo institucional: por confirmar</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problema" aria-labelledby="problema-titulo">
+      <div class="shell split-layout">
+        <div>
+          <p class="eyebrow">Definición del problema</p>
+          <h2 id="problema-titulo">De los datos climáticos a una señal regional temprana</h2>
+          <p>Las pérdidas de rendimiento afectan la planificación agrícola y la respuesta ante crisis. A nivel regional, anticipar un año desfavorable permite revisar reservas, abastecimiento y medidas de mitigación antes de la cosecha.</p>
+          <p>El proyecto usa aprendizaje automático como herramienta de ordenamiento de riesgo. Frente a umbrales heurísticos fijos, evalúa variables físicas y aprende relaciones a partir de datos históricos con validación temporal.</p>
+        </div>
+        <aside class="objective-card">
+          <h3>Tarea de aprendizaje</h3>
+          <p><strong>Clasificación binaria regional</strong></p>
+          <dl>
+            <div><dt>Clase positiva</dt><dd>Año malo</dd></div>
+            <div><dt>Corte temporal</dt><dd>día 90</dd></div>
+            <div><dt>Unidad</dt><dd>país–año</dd></div>
+            <div><dt>Decisión</dt><dd>señalar revisión</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="shell">
+        <h3 class="subheading">Objetivos</h3>
+        <div class="objective-grid">
+          <article><span>01</span><h4>General</h4><p>Desarrollar una alerta regional que estime el riesgo de un año malo de maíz usando datos disponibles antes de la cosecha.</p></article>
+          <article><span>02</span><h4>Específico</h4><p>Construir un objetivo retrospectivo sin fuga de información y evaluar variables climáticas y de humedad del suelo.</p></article>
+          <article><span>03</span><h4>Específico</h4><p>Comparar modelos, calibrar probabilidades y estimar la incertidumbre mediante remuestreo por año.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="datos" aria-labelledby="datos-titulo">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Conjunto de datos y EDA</p>
+          <h2 id="datos-titulo">Tres países, 62 pares país-año</h2>
+        </div>
+        <div class="data-grid">
+          <article class="data-card">
+            <h3>Cobertura</h3>
+            <dl>
+              <div><dt>Periodo</dt><dd>2003–2023</dd></div>
+              <div><dt>Pares país-año</dt><dd>62</dd></div>
+              <div><dt>Años malos</dt><dd>12</dd></div>
+              <div><dt>Municipios/condados</dt><dd>466 + 318 + 2.173</dd></div>
+            </dl>
+          </article>
+          <article class="data-card wide">
+            <h3>Composición de las unidades analizadas</h3>
+            <div class="bar-chart" role="img" aria-label="Cantidad aproximada de unidades analizadas por país">
+              <div class="bar-row"><span>Estados Unidos</span><div class="bar-track"><div class="bar bar-us" style="--size:100%"></div></div><strong>2.173</strong></div>
+              <div class="bar-row"><span>Brasil</span><div class="bar-track"><div class="bar bar-br" style="--size:21.4%"></div></div><strong>466</strong></div>
+              <div class="bar-row"><span>Argentina</span><div class="bar-track"><div class="bar bar-ar" style="--size:14.6%"></div></div><strong>318</strong></div>
+            </div>
+            <p class="chart-note">Las unidades representan condados en EE. UU. y municipios en Argentina y Brasil.</p>
+          </article>
+        </div>
+
+        <div class="eda-grid">
+          <article class="eda-card">
+            <h3>1. Definición del objetivo</h3>
+            <p>Un municipio presenta pérdida severa cuando su rendimiento queda más de 20 % por debajo de una tendencia ajustada solo con safras anteriores. Un año es malo si al menos 20 % de los municipios del país cumple esa condición.</p>
+          </article>
+          <article class="eda-card">
+            <h3>2. Variables disponibles</h3>
+            <p>Rendimiento anual, calendario de cultivo, humedad superficial y de raíz (GLDAS), precipitación diaria, días secos y vegetación satelital. Las variables numéricas se resumen por ventana temporal y país-año.</p>
+          </article>
+          <article class="eda-card">
+            <h3>3. Preprocesamiento</h3>
+            <p>Corte a 90 días, promedio regional de los municipios y centrado por país. La tendencia del objetivo usa solo años anteriores al observado, evitando datos futuros.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodologia" aria-labelledby="metodologia-titulo">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Metodología y modelado</p>
+          <h2 id="metodologia-titulo">Validación estricta y modelo simple</h2>
+        </div>
+        <div class="method-grid">
+          <article>
+            <span class="step">1</span>
+            <h3>Features temporales</h3>
+            <p>Humedad superficial y de raíz en la ventana 40–90 días. Rainfall y días secos se calculan hasta el corte seleccionado.</p>
+          </article>
+          <article>
+            <span class="step">2</span>
+            <h3>Validación Leave-One-Year-Out</h3>
+            <p>Se deja fuera un año completo a la vez, junto con sus observaciones de los tres países, para evitar evaluar datos del mismo año.</p>
+          </article>
+          <article>
+            <span class="step">3</span>
+            <h3>Comparación de modelos</h3>
+            <p>Se probaron lluvia, humedad superficial, humedad de raíz, lluvia más días secos y combinación lluvia–humedad.</p>
+          </article>
+          <article>
+            <span class="step">4</span>
+            <h3>Calibración y umbral</h3>
+            <p>Calibración de Platt sin fuga y bootstrap por año con 2.000 repeticiones para intervalos de confianza.</p>
+          </article>
+        </div>
+
+        <div class="metrics-list" aria-label="Métricas utilizadas">
+          <span>AUC–ROC</span><span>PR-AUC</span><span>Brier</span><span>Precision</span><span>Recall</span><span>F1</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="resultados" aria-labelledby="resultados-titulo">
+      <div class="shell">
+        <div class="section-heading section-heading-light">
+          <p class="eyebrow">Resultados y comparativa</p>
+          <h2 id="resultados-titulo">La humedad superficial ofrece el mejor equilibrio</h2>
+        </div>
+
+        <div class="results-layout">
+          <article class="chart-card">
+            <h3>Comparación de modelos por AUC</h3>
+            <div class="auc-chart" role="img" aria-label="AUC de cinco modelos comparados">
+              <div class="auc-row"><span>Azar</span><div><i style="--value:50%"></i></div><strong>0,500</strong></div>
+              <div class="auc-row"><span>Lluvia</span><div><i style="--value:74.3%"></i></div><strong>0,743</strong></div>
+              <div class="auc-row"><span>Hum. superficial</span><div><i class="highlight" style="--value:77.7%"></i></div><strong>0,777</strong></div>
+              <div class="auc-row"><span>Hum. raíz</span><div><i style="--value:76.2%"></i></div><strong>0,762</strong></div>
+              <div class="auc-row"><span>Lluvia + secos</span><div><i style="--value:72%"></i></div><strong>0,720</strong></div>
+              <div class="auc-row"><span>Lluvia + hum.</span><div><i style="--value:75.5%"></i></div><strong>0,755</strong></div>
+            </div>
+          </article>
+
+          <article class="chart-card threshold-card">
+            <h3>Umbrales de alerta</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Umbral</th><th>Malos detectados</th><th>Alertas correctas</th></tr></thead>
+                <tbody>
+                  <tr><td>0,2</td><td>8 de 12</td><td>40 %</td></tr>
+                  <tr><td>0,3</td><td>6 de 12</td><td>46 %</td></tr>
+                  <tr><td>0,4</td><td>4 de 12</td><td>50 %</td></tr>
+                  <tr><td>0,5</td><td>2 de 12</td><td>40 %</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Con 0,2 se prioriza detectar más años malos; con 0,3 se reduce el costo de las falsas alarmas.</p>
+          </article>
+        </div>
+
+        <div class="result-strip">
+          <div><strong>0,755</strong><span>AUC calibrado puntual</span></div>
+          <div><strong>0,138</strong><span>Brier calibrado</span></div>
+          <div><strong>0,156</strong><span>Brier del azar</span></div>
+          <div><strong>2.000</strong><span>Remuestreos por año</span></div>
+        </div>
+
+        <div class="discussion-grid">
+          <article>
+            <h3>Interpretación</h3>
+            <p>La humedad superficial supera ligeramente a los otros modelos en AUC y Brier. Su AUC calibrado de 0,76 indica una señal útil para ordenar riesgos, aunque el intervalo sigue siendo amplio.</p>
+          </article>
+          <article>
+            <h3>Sobreajuste y límites</h3>
+            <p>El modelo seleccionado y los umbrales se probaron sobre los mismos años. Por ello, las cifras pueden ser optimistas y no constituyen una prueba independiente con años nuevos.</p>
+          </article>
+          <article>
+            <h3>Uso recomendado</h3>
+            <p>Debe emplearse como alerta para revisión humana, no como decisión automática ni como probabilidad de pérdida sin calibración y validación futuras.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="conclusiones" aria-labelledby="conclusiones-titulo">
+      <div class="shell split-layout">
+        <div>
+          <p class="eyebrow">Conclusiones y trabajo futuro</p>
+          <h2 id="conclusiones-titulo">Una señal regional real, pero todavía provisional</h2>
+          <p>Existe una asociación regional que permite anticipar años malos de maíz antes de la cosecha. El modelo basado en humedad superficial hasta el día 90 alcanza un AUC calibrado de 0,76 y mantiene una señal estable en cortes cercanos.</p>
+          <p>La utilidad principal es ordenar años por riesgo y señalar cuáles requieren revisión. No alcanza para decisiones automáticas ni para estimar riesgo local con precisión.</p>
+        </div>
+        <div class="future-card">
+          <h3>Próximos pasos</h3>
+          <ol>
+            <li>Validar con 2024 y 2025 sin modificar el modelo.</li>
+            <li>Reservar desde el inicio un conjunto de prueba independiente.</li>
+            <li>Usar rendimiento a nivel de lote y fechas reales de siembra.</li>
+            <li>Registrar causas de pérdida y datos de riego.</li>
+            <li>Definir el umbral con responsables de la decisión.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources" aria-label="Recursos del proyecto">
+      <div class="shell">
+        <div class="resources-card">
+          <div>
+            <p class="eyebrow">Reproducibilidad</p>
+            <h2>Explorar el código y los cuadernos</h2>
+            <p>Los cuadernos documentan la construcción de la tabla regional, la comparación de modelos, la calibración y el análisis de sensibilidad.</p>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/mramirez-oss/proyecto_final_ML1/tree/main/cuadernos" target="_blank" rel="noreferrer">Ver cuadernos</a>
+            <a class="button button-secondary" href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/informe/informe_modelo_final.md" target="_blank" rel="noreferrer">Leer informe completo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-content">
+      <p>Proyecto semestral · Machine Learning 1 · FIUNA · 2026</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

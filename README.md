@@ -4,6 +4,8 @@ Modelo regional que estima la probabilidad de un año malo de pérdidas de rendi
 
 **Resultado principal:** AUC calibrado de 0,76 (IC 95 % entre 0,62 y 0,89). Ver `informe/informe_modelo_final.md`.
 
+**Portal TP4:** https://mramirez-oss.github.io/proyecto_final_ML1/
+
 ## Estructura del repositorio
 
 ```
