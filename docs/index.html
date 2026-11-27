@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portal académico del proyecto de alerta anticipada de pérdidas regionales de maíz.">
-  <title>Alerta anticipada de pérdidas de maíz | ML1</title>
+  <meta name="description" content="Proyecto de modelos de rendimiento y alerta anticipada de pérdidas de maíz en Argentina, Brasil y Estados Unidos.">
+  <title>Rendimiento y alerta de maíz | ML1</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,6 +24,7 @@
         <a href="#datos">Datos</a>
         <a href="#metodologia">Metodología</a>
         <a href="#resultados">Resultados</a>
+        <a href="#rendimiento">Modelos de rendimiento</a>
         <a href="#conclusiones">Conclusiones</a>
       </div>
     </nav>
@@ -31,15 +32,15 @@
     <div class="hero-content shell">
       <div class="hero-copy">
         <p class="eyebrow">Machine Learning 1 · Trabajo Práctico 4</p>
-        <h1>Alerta anticipada de años malos de maíz</h1>
-        <p class="hero-lead">Predicción regional de pérdidas severas de rendimiento en Argentina, Brasil y Estados Unidos con información disponible hasta el día 90 después de la siembra.</p>
+        <h1>Rendimiento y alerta temprana del maíz</h1>
+        <p class="hero-lead">Dos enfoques complementarios en Argentina, Brasil y Estados Unidos: estimar el rendimiento por condado y anticipar años de pérdidas severas a escala regional.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#resultados">Ver resultados</a>
           <a class="button button-secondary" href="https://github.com/mramirez-oss/proyecto_final_ML1" target="_blank" rel="noreferrer">Repositorio en GitHub</a>
         </div>
       </div>
       <div class="hero-stat" aria-label="Resultado principal">
-        <span class="stat-label">AUC calibrado</span>
+        <span class="stat-label">Alerta regional · AUC calibrado</span>
         <strong>0,76</strong>
         <span class="stat-range">IC 95 %: 0,62–0,89</span>
         <span class="stat-note">Validación dejando un año fuera por vez</span>
@@ -66,9 +67,9 @@
           <article class="info-card team-card">
             <h3>Integrantes</h3>
             <ul>
-              <li><strong>Mathias Ramirez</strong><br><a href="https://github.com/mramirez-oss" target="_blank" rel="noreferrer">@mramirez-oss</a><br><span>Correo institucional: por confirmar</span></li>
-              <li><strong>Martin Olmedo</strong><br><a href="https://github.com/martinolmedo-fiuna" target="_blank" rel="noreferrer">@martinolmedo-fiuna</a><br><span>Correo institucional: por confirmar</span></li>
-              <li><strong>Saul Silva</strong><br><a href="https://github.com/saulsil" target="_blank" rel="noreferrer">@saulsil</a><br><span>Correo institucional: por confirmar</span></li>
+              <li><strong>Mathias Ramirez</strong><br><a href="https://github.com/mramirez-oss" target="_blank" rel="noreferrer">@mramirez-oss</a><br><span>Correo institucional: <a href="mailto:mramirez@fiuna.edu.py">mramirez@fiuna.edu.py</a></span></li>
+              <li><strong>Martin Olmedo</strong><br><a href="https://github.com/martinolmedo-fiuna" target="_blank" rel="noreferrer">@martinolmedo-fiuna</a><br><span>Correo institucional: <a href="mailto:martinolmedo@fiuna.edu.py">martinolmedo@fiuna.edu.py</a></span></li>
+              <li><strong>Saul Silva</strong><br><a href="https://github.com/saulsil" target="_blank" rel="noreferrer">@saulsil</a><br><span>Correo institucional: <a href="mailto:ssilva@fiuna.edu.py">ssilva@fiuna.edu.py</a></span></li>
             </ul>
           </article>
         </div>
@@ -79,18 +80,18 @@
       <div class="shell split-layout">
         <div>
           <p class="eyebrow">Definición del problema</p>
-          <h2 id="problema-titulo">De los datos climáticos a una señal regional temprana</h2>
-          <p>Las pérdidas de rendimiento afectan la planificación agrícola y la respuesta ante crisis. A nivel regional, anticipar un año desfavorable permite revisar reservas, abastecimiento y medidas de mitigación antes de la cosecha.</p>
-          <p>El proyecto usa aprendizaje automático como herramienta de ordenamiento de riesgo. Frente a umbrales heurísticos fijos, evalúa variables físicas y aprende relaciones a partir de datos históricos con validación temporal.</p>
+          <h2 id="problema-titulo">Dos escalas para estudiar el rendimiento</h2>
+          <p>Una línea estima el rendimiento anual de cada condado combinando su tendencia histórica, anomalías previas y condiciones observadas durante la temporada. La otra busca anticipar años de pérdidas severas generalizadas por país antes de la cosecha.</p>
+          <p>Son tareas diferentes: la primera predice una cantidad continua por condado; la segunda clasifica el riesgo de un año malo a escala regional. Ambas limitan las variables climáticas a información disponible hasta el día 90 después de la siembra.</p>
         </div>
         <aside class="objective-card">
-          <h3>Tarea de aprendizaje</h3>
-          <p><strong>Clasificación binaria regional</strong></p>
+          <h3>Dos tareas de aprendizaje</h3>
+          <p><strong>Regresión por condado y clasificación regional</strong></p>
           <dl>
-            <div><dt>Clase positiva</dt><dd>Año malo</dd></div>
-            <div><dt>Corte temporal</dt><dd>día 90</dd></div>
-            <div><dt>Unidad</dt><dd>país–año</dd></div>
-            <div><dt>Decisión</dt><dd>señalar revisión</dd></div>
+            <div><dt>Rendimiento</dt><dd>kg/ha</dd></div>
+            <div><dt>Alerta</dt><dd>año malo</dd></div>
+            <div><dt>Unidad</dt><dd>condado / país–año</dd></div>
+            <div><dt>Corte climático</dt><dd>día 90</dd></div>
           </dl>
         </aside>
       </div>
@@ -188,7 +189,7 @@
       <div class="shell">
         <div class="section-heading section-heading-light">
           <p class="eyebrow">Resultados y comparativa</p>
-          <h2 id="resultados-titulo">La humedad superficial ofrece el mejor equilibrio</h2>
+          <h2 id="resultados-titulo">Alerta regional: la humedad superficial ofrece el mejor equilibrio</h2>
         </div>
 
         <div class="results-layout">
@@ -245,6 +246,74 @@
       </div>
     </section>
 
+    <section class="section" id="rendimiento" aria-labelledby="rendimiento-titulo">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">Regresión por condado · CY-Bench v1.10</p>
+          <h2 id="rendimiento-titulo">El rendimiento se estima como tendencia más anomalía</h2>
+          <p>Se estima una fila por condado y año. La tendencia se ajusta con rendimientos de años anteriores (mínimo tres); el modelo predice la anomalía y luego se reconstruye el rendimiento. El test usa años que no participaron del ajuste ni de la selección.</p>
+        </div>
+
+        <div class="method-grid">
+          <article>
+            <span class="step">1</span>
+            <h3>Entradas hasta día 90</h3>
+            <p>Tendencia del rendimiento, anomalía del año anterior, lluvia y días secos desde la siembra, humedad GLDAS entre los días 40 y 90 y región del condado.</p>
+          </article>
+          <article>
+            <span class="step">2</span>
+            <h3>Partición temporal</h3>
+            <p>Train hasta 2014, validación 2015–2018 y test 2019–2023. Los años no se mezclan entre particiones.</p>
+          </article>
+          <article>
+            <span class="step">3</span>
+            <h3>Modelos comparados</h3>
+            <p>Tendencia como referencia; Ridge, Gradient Boosting, apilado y cascada para combinar historia y clima.</p>
+          </article>
+          <article>
+            <span class="step">4</span>
+            <h3>Evaluación adicional</h3>
+            <p>Validación agrupada que deja condados completos afuera. Es una referencia complementaria, no el resultado principal.</p>
+          </article>
+        </div>
+
+        <article class="chart-card performance-results">
+          <h3>Resultados en test (2019–2023)</h3>
+          <p>R² del rendimiento observado, por país. Un valor mayor indica mejor ajuste; el test abarca solo cinco años.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Modelo</th><th>Brasil</th><th>Argentina</th><th>Estados Unidos</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Tendencia</th><td>0,127</td><td>−0,013</td><td>0,653</td></tr>
+                <tr><th scope="row">Base (anomalía previa)</th><td>0,285</td><td>0,008</td><td>0,651</td></tr>
+                <tr><th scope="row">Ridge + clima</th><td>0,285</td><td>0,132</td><td>0,642</td></tr>
+                <tr><th scope="row">Gradient Boosting + clima</th><td>0,259</td><td>0,333</td><td>0,653</td></tr>
+                <tr><th scope="row">Apilado</th><td>0,278</td><td>0,238</td><td>0,661</td></tr>
+                <tr><th scope="row">Cascada</th><td>0,297</td><td>0,122</td><td>0,659</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="discussion-grid performance-notes">
+          <article>
+            <h3>Lectura por país</h3>
+            <p>En Brasil, la anomalía del año anterior aporta más que el clima. En Argentina, Gradient Boosting con clima obtiene el mejor R² de test (0,333), aunque cambia mucho la frecuencia de pérdidas entre validación y test. En Estados Unidos, el clima empata con la tendencia (0,653).</p>
+          </article>
+          <article>
+            <h3>Generalización</h3>
+            <p>En validación, Gradient Boosting con clima mejora el R² de la tendencia entre 0,07 y 0,09 según el país. El train es mejor que la validación en los tres países, por lo que hay una brecha de generalización.</p>
+          </article>
+          <article>
+            <h3>Precauciones</h3>
+            <p>Con cinco años de test, diferencias pequeñas no son concluyentes. La validación agrupada comparte años entre train y test, y es optimista. También deben revisarse rendimientos repetidos en Brasil y la composición atípica del test argentino.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="conclusiones" aria-labelledby="conclusiones-titulo">
       <div class="shell split-layout">
         <div>
@@ -272,11 +341,15 @@
           <div>
             <p class="eyebrow">Reproducibilidad</p>
             <h2>Explorar el código y los cuadernos</h2>
-            <p>Los cuadernos documentan la construcción de la tabla regional, la comparación de modelos, la calibración y el análisis de sensibilidad.</p>
+            <p>El repositorio incluye los análisis de alerta regional, anomalías de rendimiento y modelos de rendimiento por condado.</p>
           </div>
-          <div class="hero-actions">
-            <a class="button button-primary" href="https://github.com/mramirez-oss/proyecto_final_ML1/tree/main/cuadernos" target="_blank" rel="noreferrer">Ver cuadernos</a>
-            <a class="button button-secondary" href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/informe/informe_modelo_final.md" target="_blank" rel="noreferrer">Leer informe completo</a>
+          <div class="notebook-links">
+            <a href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/cuadernos/01_alerta_anticipada.ipynb" target="_blank" rel="noreferrer">01 · Construcción y comparación de alertas</a>
+            <a href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/cuadernos/02_modelo_final_alerta.ipynb" target="_blank" rel="noreferrer">02 · Calibración y umbrales</a>
+            <a href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/cuadernos/03_maiz_regional_anomalia.ipynb" target="_blank" rel="noreferrer">03 · Anomalía regional de rendimiento</a>
+            <a href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/cuadernos/04_maiz_tres_paises.ipynb" target="_blank" rel="noreferrer">04 · Señal local y regional en tres países</a>
+            <a href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/cuadernos/condados_rendimiento.ipynb" target="_blank" rel="noreferrer">Rendimiento por condado · modelos de regresión</a>
+            <a href="https://github.com/mramirez-oss/proyecto_final_ML1/blob/main/informe/informe_modelo_final.md" target="_blank" rel="noreferrer">Leer informe completo de la alerta regional</a>
           </div>
         </div>
       </div>
